@@ -180,7 +180,7 @@ module MarkdownMedia
       klass    = locals[:klass]
       title    = locals[:title]
 
-      erb= ERB.new(template)
+      erb = ERB.new(template)
       erb.result(binding)
     end
 
