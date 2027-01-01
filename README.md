@@ -73,6 +73,45 @@ In Rails, you might also need to add `.html_safe` to avoid escaping.
 MarkdownMedia.parse('[[https://example.com/photo.png]]').html_safe
 ```
 
+### The New Syntax
+
+There’s a second syntax, with a mark for each part and room for alt text. `MarkdownMedia.parse` doesn’t read it, so nothing changes for existing text.
+
+```
+[[ https://example.com/photo.jpg The march. (( https://example.com/may-day )) {{ A banner that says “Strike”. }} ]]
+```
+
+- **Required**. The media URL comes first. It starts with `http://`, `https://` or `/`.
+- **Optional**. The caption is whatever isn’t one of the other parts.
+- **Optional**. The link for an image goes in `(( ))`. Other media ignores it.
+- **Optional**. The alt text goes in `{{ }}`. Empty braces mean that an image is decoration. Audio, video and players get it as a label or title.
+
+There’s no `id:`, `class:` or `type:`. Pass those attributes to `to_html` instead.
+
+`MarkdownMedia::Embed` takes one embed at a time, not a whole text.
+
+```ruby
+embed = MarkdownMedia::Embed.new('[[ https://example.com/photo.jpg The march. {{ A banner. }} ]]')
+
+embed.valid?  # => true
+embed.kind    # => :image
+embed.url     # => "https://example.com/photo.jpg"
+embed.caption # => "The march."
+embed.link    # => nil
+embed.alt     # => "A banner."
+embed.to_s    # the embed again, with its parts in order
+embed.to_html
+```
+
+The kinds are `:audio`, `:image`, `:video`, `:dailymotion`, `:giphy`, `:instagram`, `:kolektiva`, `:twitter`, `:vimeo`, `:youtube`, and `:link` for everything else.
+
+`to_html` escapes the caption and doesn’t format it. To format it yourself, pass it in as HTML that’s safe to use as is.
+
+```ruby
+embed.to_html(attributes: { id: 'march', class: 'wide' }, caption: '<em>The march.</em>')
+embed.to_html(include_media: false) # a link instead of the media
+```
+
 ### Examples
 
 #### Images
