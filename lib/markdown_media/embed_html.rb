@@ -1,4 +1,4 @@
-require "cgi"
+require 'cgi'
 
 module MarkdownMedia
   # Turns an embed into HTML. Everything that comes from the embed is escaped.
@@ -13,17 +13,17 @@ module MarkdownMedia
     end
 
     def to_s
-      return "" unless @embed.valid?
+      return '' unless @embed.valid?
 
       case kind
-      when :audio   then figure(player_for_file, caption_class: "caption audio-caption")
+      when :audio   then figure(player_for_file, caption_class: 'caption audio-caption')
       when :image   then figure(image)
       when :link    then link
-      when :twitter then figure(player_for_site, caption_class: "caption")
+      when :twitter then figure(player_for_site, caption_class: 'caption')
       when :video
-        figure(player_for_file, caption_class: "caption video-caption", figure_class: "video-container")
+        figure(player_for_file, caption_class: 'caption video-caption', figure_class: 'video-container')
       else
-        figure(player_for_site, caption_class: "caption video-caption video-caption-#{kind}", figure_class: "video-container")
+        figure(player_for_site, caption_class: "caption video-caption video-caption-#{kind}", figure_class: 'video-container')
       end
     end
 
@@ -32,23 +32,25 @@ module MarkdownMedia
     def kind = @include_media ? @embed.kind : :link
 
     def figure(media, caption_class: nil, figure_class: nil)
-      classes    = [figure_class, @attributes["class"]].compact.join(" ")
-      attributes = @attributes.merge("class" => (classes unless classes.empty?))
-      figcaption = "#{tag("figcaption", "class" => caption_class)}#{@caption}</figcaption>" if @caption
+      classes    = [figure_class, @attributes['class']].compact.join(' ')
+      attributes = @attributes.merge('class' => (classes unless classes.empty?))
+      figcaption = "#{tag('figcaption', 'class' => caption_class)}#{@caption}</figcaption>" if @caption
       lines      = [media, figcaption].compact.map { |line| "  #{line}\n" }
 
-      "#{tag("figure", attributes)}\n#{lines.join}</figure>\n"
+      "#{tag('figure', attributes)}\n#{lines.join}</figure>\n"
     end
 
     def image
-      html = tag("img", "src" => @embed.url, "alt" => @embed.alt)
+      html = tag('img', 'src' => @embed.url, 'alt' => @embed.alt)
       return html unless @embed.link
 
-      "#{tag("a", "href" => @embed.link)}#{html}</a>"
+      "#{tag('a', 'href' => @embed.link)}#{html}</a>"
     end
 
     # There's no alt attribute for audio and video, so the alt text goes in a label.
-    def player_for_file = "#{tag(kind, "controls" => "", "src" => @embed.url, "aria-label" => description)}</#{kind}>"
+    def player_for_file
+      "#{tag(kind, 'controls' => '', 'src' => @embed.url, 'aria-label' => description)}</#{kind}>"
+    end
 
     def player_for_site
       site_id = MediaUrl.new(@embed.url).site_id
@@ -58,9 +60,9 @@ module MarkdownMedia
     end
 
     def link
-      attributes = { "href" => @embed.url }.merge(@attributes)
+      attributes = { 'href' => @embed.url }.merge(@attributes)
 
-      "<p>#{tag("a", attributes)}#{@caption || escape(@embed.url)}</a></p>\n"
+      "<p>#{tag('a', attributes)}#{@caption || escape(@embed.url)}</a></p>\n"
     end
 
     # A player can't be decoration, so empty alt text is no description.
