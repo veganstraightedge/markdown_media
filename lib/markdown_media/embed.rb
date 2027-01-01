@@ -1,5 +1,5 @@
-require "markdown_media/embed_html"
-require "markdown_media/media_url"
+require 'markdown_media/embed_html'
+require 'markdown_media/media_url'
 
 module MarkdownMedia
   # One embed in the new syntax, alone on its line:
@@ -22,7 +22,9 @@ module MarkdownMedia
     def url = @match && @match[:url]
 
     # What the URL points to, such as :image or :youtube. See MediaUrl for the others.
-    def kind = (MediaUrl.new(url).kind if valid?)
+    def kind
+      MediaUrl.new(url).kind if valid?
+    end
 
     def link = rest[LINK, :link]
 
@@ -31,18 +33,18 @@ module MarkdownMedia
 
     # As typed. Whatever formatting it has is up to the caller.
     def caption
-      text = rest.sub(LINK, " ").sub(ALT, " ").squeeze(" ").strip
+      text = rest.sub(LINK, ' ').sub(ALT, ' ').squeeze(' ').strip
       text unless text.empty?
     end
 
     # The embed with its parts in order, and one space between them.
     def to_s
-      return "" unless valid?
+      return '' unless valid?
 
       link_part = "(( #{link} ))" if link
-      alt_part  = ["{{", alt, "}}"].reject(&:empty?).join(" ") if alt
+      alt_part  = ['{{', alt, '}}'].reject(&:empty?).join(' ') if alt
 
-      ["[[", url, caption, link_part, alt_part, "]]"].compact.join(" ")
+      ['[[', url, caption, link_part, alt_part, ']]'].compact.join(' ')
     end
 
     # With include_media: false, all media becomes links. See EmbedHtml for the other options.
@@ -52,6 +54,6 @@ module MarkdownMedia
 
     private
 
-    def rest = @match ? @match[:rest].to_s : ""
+    def rest = @match ? @match[:rest].to_s : ''
   end
 end
