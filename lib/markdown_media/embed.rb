@@ -1,3 +1,4 @@
+require "markdown_media/embed_html"
 require "markdown_media/media_url"
 
 module MarkdownMedia
@@ -42,6 +43,11 @@ module MarkdownMedia
       alt_part  = ["{{", alt, "}}"].reject(&:empty?).join(" ") if alt
 
       ["[[", url, caption, link_part, alt_part, "]]"].compact.join(" ")
+    end
+
+    # With include_media: false, all media becomes links. See EmbedHtml for the other options.
+    def to_html(attributes: {}, caption: nil, include_media: true)
+      EmbedHtml.new(self, attributes: attributes, caption: caption, include_media: include_media).to_s
     end
 
     private
