@@ -1,5 +1,5 @@
 <figure class="video-container <%= klass %>" id="<%= id %>">
-  <iframe src="https://player.vimeo.com/video/<%= embed_id %>?title=0&amp;byline=0&amp;portrait=0" frameborder="0" webkitallowfullscreen mozallowfullscreen allowfullscreen></iframe>
+  <%= MarkdownMedia.render_erb "players/vimeo", { embed_id: embed_id } %>
 
   <% unless caption.to_s.empty? %>
     <figcaption class="caption video-caption video-caption-vimeo">
