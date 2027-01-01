@@ -1,4 +1,4 @@
-require "uri"
+require 'uri'
 
 module MarkdownMedia
   # Works out what a URL points to: a site with a player, a media file, or just a page to link to.
@@ -7,12 +7,24 @@ module MarkdownMedia
     IMAGE = %w[avif gif jpeg jpg png svg webp].freeze
     VIDEO = %w[3gp avi m3u8 m4v mov mp4 ogv webm].freeze
 
+    SITE_KIND_MAP = {
+      'dailymotion.com' =>  :dailymotion,
+      'giphy.com'       =>  :giphy,
+      'instagram.com'   =>  :instagram,
+      'kolektiva.media' =>  :kolektiva,
+      'twitter.com'     =>  :twitter,
+      'vimeo.com'       =>  :vimeo,
+      'youtube.com'     =>  :youtube,
+      'youtu.be'        =>  :youtube
+    }.freeze
+
     def initialize(url)
       @url = url
     end
 
-    # :dailymotion, :giphy, :instagram, :kolektiva, :twitter, :vimeo or :youtube,
-    # :audio, :image or :video for a file, and :link for anything else.
+    # sites: :dailymotion, :giphy, :instagram, :kolektiva, :twitter, :vimeo or :youtube
+    # files: :audio, :image or :video for a file
+    # URLs:  :link for anything else
     def kind
       return site if site_id
 
@@ -24,8 +36,8 @@ module MarkdownMedia
       end
     end
 
-    # What the site's player needs to find the media. Nil if the URL isn't media on a site with a
-    # player, such as someone's profile page.
+    # What the site's player needs to find the media.
+    # Nil if the URL isn't media on a site with a player, such as someone's profile page.
     def site_id
       case site
       when :dailymotion then path[%r{\A/video/([^/_]+)}, 1]
@@ -40,20 +52,12 @@ module MarkdownMedia
 
     private
 
-    def site
-      case uri&.host.to_s.downcase.sub(/\A(?:www|m)\./, "")
-      when "dailymotion.com"         then :dailymotion
-      when "giphy.com"               then :giphy
-      when "instagram.com"           then :instagram
-      when "kolektiva.media"         then :kolektiva
-      when "twitter.com"             then :twitter
-      when "vimeo.com"               then :vimeo
-      when "youtube.com", "youtu.be" then :youtube
-      end
-    end
+    def domain = uri&.host.to_s.downcase.sub(/\A(?:www|m)\./, '')
+
+    def site = SITE_KIND_MAP[domain]
 
     def youtube_id
-      return path[%r{\A/([\w-]+)}, 1] if uri.host.downcase == "youtu.be"
+      return path[%r{\A/([\w-]+)}, 1] if uri.host.downcase == 'youtu.be'
 
       path[%r{\A/embed/([\w-]+)}, 1] || uri.query.to_s[/(?:\A|&)v=([\w-]+)/, 1]
     end
