@@ -1,4 +1,5 @@
 require "markdown_media/version"
+require "markdown_media/embed"
 require "open-uri"
 require "erb"
 require "kramdown"
