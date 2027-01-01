@@ -1,3 +1,5 @@
+require "markdown_media/media_url"
+
 module MarkdownMedia
   # One embed in the new syntax, alone on its line:
   #
@@ -17,6 +19,9 @@ module MarkdownMedia
     def valid? = !@match.nil?
 
     def url = @match && @match[:url]
+
+    # What the URL points to, such as :image or :youtube. See MediaUrl for the others.
+    def kind = (MediaUrl.new(url).kind if valid?)
 
     def link = rest[LINK, :link]
 
