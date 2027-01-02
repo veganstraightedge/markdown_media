@@ -168,10 +168,14 @@ module MarkdownMedia
       { slug: slug, embed_id: embed_id, type: type }
     end
 
-    def render_erb(template_slug, locals)
-      template_path = "/templates/#{template_slug}.erb"
-      template      = File.read(File.expand_path File.dirname(__FILE__) + template_path)
+    def template template_slug
+      local_template_path = "/templates/#{template_slug}.erb"
+      full_template_path  = File.expand_path File.dirname(__FILE__) + local_template_path
 
+      File.read full_template_path
+    end
+
+    def render_erb template_slug, locals
       embed_id = locals[:embed_id]
       caption  = locals[:caption]
       link     = locals[:link]
@@ -180,11 +184,11 @@ module MarkdownMedia
       klass    = locals[:klass]
       title    = locals[:title]
 
-      erb = ERB.new(template)
-      erb.result(binding)
+      erb = ERB.new template(template_slug)
+      erb.result binding
     end
 
-    def render_markdown(text)
+    def render_markdown text
       ::Kramdown::Document.new(
         text,
         input: :kramdown,
@@ -192,6 +196,5 @@ module MarkdownMedia
         transliterated_header_ids: true
       ).to_html
     end
-
   end
 end
