@@ -1,8 +1,8 @@
-require "markdown_media/version"
-require "markdown_media/embed"
-require "open-uri"
-require "erb"
-require "kramdown"
+require 'markdown_media/version'
+require 'markdown_media/embed'
+require 'open-uri'
+require 'erb'
+require 'kramdown'
 
 module MarkdownMedia
   EMBED_REGEX = /\[\[\s*(http[^\]\s]+(?:\s.+)?)\s*\]\]/
@@ -13,7 +13,7 @@ module MarkdownMedia
         embed_tag = $1
 
         unless embed_tag.to_s.empty?
-          embed_tag_pieces = embed_tag.split(" ")
+          embed_tag_pieces = embed_tag.split(' ')
 
           url     = embed_tag_pieces.shift
           id      = remove_id(embed_tag_pieces)
@@ -24,7 +24,7 @@ module MarkdownMedia
             embed_tag_pieces.pop if url_or_path?(embed_tag_pieces.last)
           end
 
-          caption = embed_tag_pieces.join(" ")
+          caption = embed_tag_pieces.join(' ')
 
           expanded_embed(url,
                          caption:       caption,
@@ -49,7 +49,7 @@ module MarkdownMedia
       klass_string = pieces.detect { |piece| piece =~ /class:\S+/ }
 
       if klass_string
-        klass = klass_string.split(":").last
+        klass = klass_string.split(':').last
         pieces.delete(klass_string)
 
         klass
@@ -62,7 +62,7 @@ module MarkdownMedia
       id_string = pieces.detect { |piece| piece =~ /id:\S+/ }
 
       if id_string
-        id = id_string.split(":").last
+        id = id_string.split(':').last
         pieces.delete(id_string)
 
         id
@@ -75,7 +75,7 @@ module MarkdownMedia
       type_string = pieces.detect { |piece| piece =~ /type:\S+/ }
 
       if type_string
-        type = type_string.split(":").last
+        type = type_string.split(':').last
         pieces.delete(type_string)
 
         type
@@ -105,60 +105,60 @@ module MarkdownMedia
       type = nil
 
       if url.to_s =~ %r{youtube.com/embed}
-        slug     = "youtube"
-        embed_id = url.path.split("/embed/")[1]
+        slug     = 'youtube'
+        embed_id = url.path.split('/embed/')[1]
       else
 
         case url.host
         when /youtube.com/
-          slug     = "youtube"
+          slug     = 'youtube'
           embed_id = nil
 
-          url.query.split("&").each do |key_value_pair|
-            argument, value = key_value_pair.split("=")
-            if argument == "v"
+          url.query.split('&').each do |key_value_pair|
+            argument, value = key_value_pair.split('=')
+            if argument == 'v'
               embed_id = value
             end
           end
 
-        when "youtu.be"
-          slug     = "youtube"
-          embed_id = url.path.split("/").map{ |path_piece| path_piece unless path_piece.to_s.empty? }.compact.first
+        when 'youtu.be'
+          slug     = 'youtube'
+          embed_id = url.path.split('/').map{ |path_piece| path_piece unless path_piece.to_s.empty? }.compact.first
 
         when /dailymotion.com/
-          slug     = "dailymotion"
-          embed_id = url.path.split("/video/").map{ |path_piece| path_piece unless path_piece.to_s.empty? }.compact.first.split("_").first
+          slug     = 'dailymotion'
+          embed_id = url.path.split('/video/').map{ |path_piece| path_piece unless path_piece.to_s.empty? }.compact.first.split('_').first
 
-        when "vimeo.com"
-          slug     = "vimeo"
-          embed_id = url.path.split("/").map{ |path_piece| path_piece unless path_piece.to_s.empty? }.compact.first
+        when 'vimeo.com'
+          slug     = 'vimeo'
+          embed_id = url.path.split('/').map{ |path_piece| path_piece unless path_piece.to_s.empty? }.compact.first
 
-        when "twitter.com"
-          slug     = "twitter"
-          type   ||= "tweet"
+        when 'twitter.com'
+          slug     = 'twitter'
+          type   ||= 'tweet'
 
         when /instagram/
-          slug     = "instagram"
+          slug     = 'instagram'
 
-        when "giphy.com"
-          slug     = "giphy"
-          embed_id = url.path.split("/").last.split('-').last
+        when 'giphy.com'
+          slug     = 'giphy'
+          embed_id = url.path.split('/').last.split('-').last
 
-        when "kolektiva.media"
-          slug     = "kolektiva"
-          embed_id = url.path.split("/").last
+        when 'kolektiva.media'
+          slug     = 'kolektiva'
+          embed_id = url.path.split('/').last
 
         else
           slug =
             case url.path
             when /\.mp3|\.aac|\.wav|\.ogg|\.oga|\.m4a/
-              "audio"
+              'audio'
             when /\.mp4|\.avi|\.mov|\.ogv|\.webm|\.m4v|\.3gp|\.m3u8/
-              "video"
+              'video'
             when /\.png|\.jpeg|\.jpg|\.gif|\.svg/
-              "image"
+              'image'
             else
-              "link"
+              'link'
             end
         end
       end
