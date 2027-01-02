@@ -1,5 +1,5 @@
 <figure class="video-container <%= klass %>" id="<%= id %>">
-  <iframe frameborder="0" src="//www.dailymotion.com/embed/video/<%= embed_id %>" webkitallowfullscreen mozallowfullscreen allowfullscreen></iframe>
+  <%= MarkdownMedia.render_erb 'players/dailymotion', { embed_id: embed_id } %>
 
   <% unless caption.to_s.empty? %>
     <figcaption class="caption video-caption video-caption-dailymotion">
@@ -7,4 +7,3 @@
     </figcaption>
   <% end %>
 </figure>
-

@@ -1,5 +1,5 @@
 <figure class="video-container <%= klass %>" id="<%= id %>">
-  <iframe src="https://kolektiva.media/videos/embed/<%= embed_id %>" frameborder="0" allowfullscreen sandbox="allow-same-origin allow-scripts allow-popups"></iframe>
+  <%= MarkdownMedia.render_erb 'players/kolektiva', { embed_id: embed_id } %>
 
   <% unless caption.to_s.empty? %>
     <figcaption class="caption video-caption video-caption-kolektiva">
