@@ -1,5 +1,5 @@
 <figure class="video-container <%= klass %>" id="<%= id %>">
-  <%= MarkdownMedia.render_erb "players/youtube", { embed_id: embed_id } %>
+  <%= MarkdownMedia.render_erb 'players/youtube', { embed_id: embed_id } %>
 
   <% unless caption.to_s.empty? %>
     <figcaption class="caption video-caption video-caption-youtube">
